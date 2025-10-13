@@ -12,7 +12,9 @@ detect entities, phrases, and more in a document.
 import logging
 from pprint import pprint
 import boto3
+import json
 from botocore.exceptions import ClientError
+
 
 logger = logging.getLogger(__name__)
 # snippet-end:[python.example_code.comprehend.ComprehendDetect_imports]
@@ -195,34 +197,40 @@ def usage_demo():
 
     print("Detecting languages.")
     languages = comp_detect.detect_languages(sample_text)
-    pprint(languages)
+    print(json.dumps(languages, indent=2))
     lang_code = languages[0]["LanguageCode"]
-
+    print("-" * 88)
+    
     print("Detecting entities.")
     entities = comp_detect.detect_entities(sample_text, lang_code)
     print(f"The first {demo_size} are:")
-    pprint(entities[:demo_size])
+    print(json.dumps(entities[:demo_size], indent=2))
+    print("-" * 88)
 
     print("Detecting key phrases.")
     phrases = comp_detect.detect_key_phrases(sample_text, lang_code)
     print(f"The first {demo_size} are:")
-    pprint(phrases[:demo_size])
+    print(json.dumps(phrases[:demo_size], indent=2))
+    print("-" * 88)
 
     print("Detecting personally identifiable information (PII).")
     pii_entities = comp_detect.detect_pii(sample_text, lang_code)
     print(f"The first {demo_size} are:")
-    pprint(pii_entities[:demo_size])
+    print(json.dumps(pii_entities[:demo_size], indent=2))
+    print("-" * 88)
 
     print("Detecting sentiment.")
     sentiment = comp_detect.detect_sentiment(sample_text, lang_code)
     print(f"Sentiment: {sentiment['Sentiment']}")
     print("SentimentScore:")
-    pprint(sentiment["SentimentScore"])
+    print(json.dumps(sentiment["SentimentScore"], indent=2))
+    print("-" * 88)
 
     print("Detecting syntax elements.")
     syntax_tokens = comp_detect.detect_syntax(sample_text, lang_code)
     print(f"The first {demo_size} are:")
-    pprint(syntax_tokens[:demo_size])
+    print(json.dumps(syntax_tokens[:demo_size], indent=2))
+    print("-" * 88)
 
     print("Thanks for watching!")
     print("-" * 88)
